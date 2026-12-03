@@ -1,7 +1,7 @@
 # sometimes required to get 
-# eval "$(ssh-agent -s)"
-# ssh-add ~/.ssh/id_ed25519
-# ssh-add -l
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+ssh-add -l
  
 
 set -o allexport
