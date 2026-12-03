@@ -32,7 +32,7 @@ services:
     volumes:
       # override config and mount virtualenv
       - ./edb-job-server-config.yaml:/app/config.yaml:ro
-      - ./data/virtualenv:/app/virtualenv
+      #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
   # edb-jobs-crispr-server:

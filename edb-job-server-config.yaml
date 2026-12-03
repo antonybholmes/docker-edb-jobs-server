@@ -17,10 +17,10 @@ scripts:
       test:
         # Path to the virtual environment for testing
         # on production this could be virtualenv/test/bin/python
-        path: ./virtualenv/test/bin/python
+        path: /opt/virtualenvs/test/bin/python
       crispr:
         # Path to the virtual environment for crispr
-        path: ./virtualenv/crispr/bin/python
+        path: /opt/virtualenvs/crispr/bin/python
 
 cors:
   allowOrigins:
