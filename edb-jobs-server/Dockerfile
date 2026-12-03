@@ -22,6 +22,7 @@ RUN --mount=type=ssh \
 git clone git@github.com:antonybholmes/go-edb-jobs-server.git && \
 git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
+git clone git@github.com:antonybholmes/go-web.git && \
 git clone git@github.com:antonybholmes/go-sys.git
 
 WORKDIR /app/go-edb-jobs-server
