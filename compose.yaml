@@ -13,7 +13,7 @@ services:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./config.yaml:/app/config.yaml:ro
+      - ./edb-job-server-config.yaml:/app/config.yaml:ro
       - ./data/virtualenv:/app/virtualenv
       - ./data/logs:/app/logs
   # edb-jobs-crispr-server:
