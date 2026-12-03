@@ -17,6 +17,7 @@ services:
       - ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
+      - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
   python-test:
     container_name: python-test
     profiles:
