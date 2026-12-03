@@ -34,14 +34,7 @@ RUN CGO_ENABLED=1 GOOS=linux BUILD=production go build --tags "fts5" -o edb-jobs
 # move app into smaller alpine image
 FROM debian:trixie-20261104-slim AS release-stage
 
-# install python
-RUN apt-get update && apt-get install -y python3 python3-pip
 
-# symlink python3 to python
-RUN ln -s /usr/bin/python3 /usr/bin/python
-
-#alias pip3 to pip
-RUN ln -s /usr/bin/pip3 /usr/bin/pip
 
 WORKDIR /app
 

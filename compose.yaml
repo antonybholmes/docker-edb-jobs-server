@@ -12,6 +12,7 @@ services:
     env_file:
       - ./.env
     volumes:
+      - ./data/virtualenv:/app/virtualenv
       - ./data/logs:/app/logs
   # edb-jobs-crispr-server:
   #   container_name: edb-jobs-crispr-server
