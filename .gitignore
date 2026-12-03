@@ -20,10 +20,9 @@
 
 # Dependency directories (remove the comment below to include it)
 
-jwtRS256.key
-jwtRS256.key.pub
-auth0.key.pub
-clerk.key.pem
+*.pem
+*.key
+*.pub
 
 # vendor/
 
@@ -46,5 +45,6 @@ go-sys
 .env
 .prod.env
 
-
 src
+
+tests.sh
