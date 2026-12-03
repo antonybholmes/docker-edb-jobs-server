@@ -1,6 +1,6 @@
 services:
   edb-jobs-server:
-    container_name: edb-job-server
+    container_name: edb-jobs-server
     profiles:
       - prod
       - dev
@@ -13,7 +13,7 @@ services:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./edb-job-server-config.yaml:/app/config.yaml:ro
+      - ./edb-jobs-server-config.yaml:/app/config.yaml:ro
       - ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
@@ -31,7 +31,7 @@ services:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./edb-job-server-config.yaml:/app/config.yaml:ro
+      - ./edb-jobs-server-config.yaml:/app/config.yaml:ro
       #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
