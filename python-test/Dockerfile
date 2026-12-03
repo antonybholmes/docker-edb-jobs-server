@@ -70,4 +70,4 @@ RUN ./virtualenv/crispr/bin/pip install --no-cache-dir -r ./scripts/crispr/requi
 
 ENV BUILD=production
 ENV APP_ENV=production
-CMD ["./edb-jobs-server"]
+# CMD ["./edb-jobs-server"]
