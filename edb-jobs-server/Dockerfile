@@ -61,15 +61,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN ln -s /usr/bin/python3 /usr/bin/python
 
 #alias pip3 to pip
-RUN ln -s /usr/bin/pip3 /usr/bin/pip
+# RUN ln -s /usr/bin/pip3 /usr/bin/pip
 
 # Create virtual env for test script
 RUN python -m venv ./virtualenv/test
-RUN ./virtualenv/test/bin/pip install --no-cache-dir -r ./scripts/test/requirements.txt
+RUN ./virtualenv/test/bin/pip install --no-cache-dir -r ./scripts/jobs/test/requirements.txt
 
 # Create virtual env for crispr script
 RUN python -m venv ./virtualenv/crispr
-RUN ./virtualenv/crispr/bin/pip install --no-cache-dir -r ./scripts/crispr/requirements.txt
+RUN ./virtualenv/crispr/bin/pip install --no-cache-dir -r ./scripts/jobs/crispr/requirements.txt
 
 
 ENV BUILD=production
