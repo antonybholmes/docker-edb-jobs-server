@@ -62,12 +62,12 @@ RUN ln -s /usr/bin/python3 /usr/bin/python
 RUN ln -s /usr/bin/pip3 /usr/bin/pip
 
 # Create virtual env for test script
-RUN python -m venv /app/data/virtualenv/test
-RUN /app/data/virtualenv/test/bin/pip install --no-cache-dir -r ./scripts/test/requirements.txt
+RUN python -m venv virtualenv/test
+RUN virtualenv/test/bin/pip install --no-cache-dir -r ./scripts/test/requirements.txt
 
 # Create virtual env for crispr script
-RUN python -m venv /app/data/virtualenv/crispr
-RUN /app/data/virtualenv/crispr/bin/pip install --no-cache-dir -r ./scripts/crispr/requirements.txt
+RUN python -m venv virtualenv/crispr
+RUN virtualenv/crispr/bin/pip install --no-cache-dir -r ./scripts/crispr/requirements.txt
 
 
 ENV BUILD=production
