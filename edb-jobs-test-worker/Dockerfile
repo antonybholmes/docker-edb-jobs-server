@@ -48,7 +48,7 @@ COPY --from=build-stage /app/go-edb-jobs-test-worker/edb-jobs-test-worker edb-jo
 
 # aux files needed by app
 COPY --from=build-stage /app/go-edb-jobs-test-worker/config.yaml ./config.yaml
-COPY --from=build-stage /app/go-edb-jobs-test-worker/scripts/ ./scripts/
+COPY --from=build-stage /app/go-edb-jobs-test-worker/scripts/jobs/ ./scripts/jobs/
 # COPY --from=build-stage /app/consts.env consts.env
 COPY --from=build-stage /app/go-edb-jobs-test-worker/version.json version.json
 
