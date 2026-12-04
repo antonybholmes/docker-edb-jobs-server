@@ -33,7 +33,7 @@ WORKDIR /app/go-edb-jobs-test-worker
 RUN go mod tidy
 
 # build statically so runs without dependencies
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux go build --tags "fts5" -o edb-jobs-server
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=${BUILD_PROCS} GOOS=linux go build --tags "fts5" -o edb-jobs-test-worker
 
 # move app into smaller alpine image
 FROM debian:trixie-slim AS release-stage
@@ -44,7 +44,7 @@ WORKDIR /app
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /app/go-edb-jobs-test-worker/edb-jobs-server edb-jobs-server
+COPY --from=build-stage /app/go-edb-jobs-test-worker/edb-jobs-test-worker edb-jobs-test-worker
 
 # aux files needed by app
 COPY --from=build-stage /app/go-edb-jobs-test-worker/config.yaml ./config.yaml
@@ -74,4 +74,4 @@ ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
 # ENV BUILD=production
 # ENV APP_ENV=production
-CMD ["./edb-jobs-server"]
+CMD ["./edb-jobs-test-worker"]
