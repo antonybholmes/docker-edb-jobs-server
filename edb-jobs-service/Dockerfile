@@ -31,7 +31,7 @@ WORKDIR /app/go-edb-jobs-service
 RUN go mod tidy
 
 # build statically so runs without dependencies
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-jobs-service
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 GOOS=linux go build --tags "fts5" -o edb-jobs-service
 
 # move app into smaller alpine image
 FROM debian:trixie-slim AS release-stage
