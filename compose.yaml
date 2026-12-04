@@ -47,6 +47,30 @@ services:
       - ./data/logs:/app/logs
       - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
       - ./cloudfront.rsa.private.pem:/app/cloudfront.rsa.private.pem:ro
+  edb-jobs-crispr-worker:
+    container_name: edb-jobs-crispr-worker
+    profiles:
+      - prod
+      - dev
+    build:
+      context: .
+      args:
+        - BUILD_PROCS=${BUILD_PROCS:-2}
+      ssh:
+        - default
+      dockerfile: edb-jobs-crispr-worker/Dockerfile
+    environment:
+      - APP_ENV=production
+    env_file:
+      - ./.env
+    volumes:
+      # override config and mount virtualenv
+      #- ./edb-jobs-service-config.yaml:/app/config.yaml:ro
+      #- ./data/virtualenv:/app/virtualenv
+      - ./data/tmp:/app/data/tmp
+      - ./data/logs:/app/logs
+      - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
+      - ./cloudfront.rsa.private.pem:/app/cloudfront.rsa.private.pem:ro
   python-test:
     container_name: python-test
     profiles:

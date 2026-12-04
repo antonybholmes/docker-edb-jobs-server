@@ -12,3 +12,4 @@ ssh-add -l
 # start postgres
 docker compose up -d --no-deps edb-jobs-service
 docker compose up -d --no-deps edb-jobs-test-worker
+docker compose up -d --no-deps edb-jobs-crispr-worker
