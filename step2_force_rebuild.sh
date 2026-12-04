@@ -8,7 +8,8 @@ set -o allexport
 source .env
 set +o allexport
 
-docker compose build --no-cache edb-jobs-server && docker compose up -d --no-deps --force-recreate edb-jobs-server
+docker compose build --no-cache edb-jobs-service && docker compose up -d --no-deps --force-recreate edb-jobs-service
+docker compose build --no-cache edb-jobs-test-worker && docker compose up -d --no-deps --force-recreate edb-jobs-test-worker
  
 #docker compose up -d --no-deps --build edb-jobs-crispr-server
  

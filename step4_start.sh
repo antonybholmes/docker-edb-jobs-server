@@ -1,1 +1,2 @@
-docker restart edb-job-server
+docker restart edb-jobs-service
+docker restart edb-jobs-test-worker

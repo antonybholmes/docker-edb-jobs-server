@@ -10,4 +10,5 @@ ssh-add -l
 # but without forcing a full rebuild
 
 # start postgres
-docker compose up -d --no-deps edb-jobs-server
+docker compose up -d --no-deps edb-jobs-service
+docker compose up -d --no-deps edb-jobs-test-worker
