@@ -6,15 +6,43 @@ services:
       - dev
     build:
       context: .
+      args:
+        - BUILD_PROCS=${BUILD_PROCS:-2}
       ssh:
         - default
       dockerfile: edb-jobs-server/Dockerfile
+    environment:
+      - APP_ENV=production
     env_file:
       - ./.env
     volumes:
       # override config and mount virtualenv
       - ./edb-jobs-server-config.yaml:/app/config.yaml:ro
-      - ./data/virtualenv:/app/virtualenv
+      #- ./data/virtualenv:/app/virtualenv
+      - ./data/tmp:/app/data/tmp
+      - ./data/logs:/app/logs
+      - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
+      - ./cloudfront.rsa.private.pem:/app/cloudfront.rsa.private.pem:ro
+  edb-jobs-test-worker:
+    container_name: edb-jobs-test-worker
+    profiles:
+      - prod
+      - dev
+    build:
+      context: .
+      args:
+        - BUILD_PROCS=${BUILD_PROCS:-2}
+      ssh:
+        - default
+      dockerfile: edb-jobs-test-worker/Dockerfile
+    environment:
+      - APP_ENV=production
+    env_file:
+      - ./.env
+    volumes:
+      # override config and mount virtualenv
+      - ./edb-jobs-server-config.yaml:/app/config.yaml:ro
+      #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
       - ./jwt.es256.public.pem:/app/jwt.es256.public.pem:ro
