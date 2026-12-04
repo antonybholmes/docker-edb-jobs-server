@@ -63,7 +63,7 @@ RUN ln -s /usr/bin/python3 /usr/bin/python
 #alias pip3 to pip
 # RUN ln -s /usr/bin/pip3 /usr/bin/pip
 
-# Create virtual env for test script
+# Create virtual env for app script
 ENV VIRTUAL_ENV=/opt/virtualenvs/app
 RUN python -m venv ${VIRTUAL_ENV}
 RUN ${VIRTUAL_ENV}/bin/pip install --no-cache-dir -r ./scripts/jobs/requirements.txt

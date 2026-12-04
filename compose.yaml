@@ -17,7 +17,7 @@ services:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./edb-jobs-service-config.yaml:/app/config.yaml:ro
+      #- ./edb-jobs-service-config.yaml:/app/config.yaml:ro
       #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
@@ -41,7 +41,7 @@ services:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./edb-jobs-service-config.yaml:/app/config.yaml:ro
+      #- ./edb-jobs-service-config.yaml:/app/config.yaml:ro
       #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
