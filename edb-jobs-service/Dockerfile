@@ -46,19 +46,19 @@ COPY --from=build-stage /app/go-edb-jobs-service/edb-jobs-service edb-jobs-servi
 
 # aux files needed by app
 COPY --from=build-stage /app/go-edb-jobs-service/config.yaml ./config.yaml
-COPY --from=build-stage /app/go-edb-jobs-service/scripts/ ./scripts/
+#COPY --from=build-stage /app/go-edb-jobs-service/scripts/ ./scripts/
 # COPY --from=build-stage /app/consts.env consts.env
 COPY --from=build-stage /app/go-edb-jobs-service/version.json version.json
 
 # install python
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
-    python3-pip \
-    python3-venv \
-    && rm -rf /var/lib/apt/lists/*
+# RUN apt-get update && apt-get install -y --no-install-recommends \
+#     python3 \
+#     python3-pip \
+#     python3-venv \
+#     && rm -rf /var/lib/apt/lists/*
 
-# symlink python3 to python
-RUN ln -s /usr/bin/python3 /usr/bin/python
+# # symlink python3 to python
+# RUN ln -s /usr/bin/python3 /usr/bin/python
 
 #alias pip3 to pip
 # RUN ln -s /usr/bin/pip3 /usr/bin/pip
