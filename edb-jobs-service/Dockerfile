@@ -19,19 +19,19 @@ RUN mkdir -p /root/.ssh && \
 
 # get the repositories we need
 RUN --mount=type=ssh \
-git clone git@github.com:antonybholmes/go-edb-jobs-server.git && \
+git clone git@github.com:antonybholmes/go-edb-jobs-service.git && \
 git clone git@github.com:antonybholmes/go-users.git && \
 git clone git@github.com:antonybholmes/go-web.git && \
 git clone git@github.com:antonybholmes/go-mail.git && \
 git clone git@github.com:antonybholmes/go-jobs.git && \
 git clone git@github.com:antonybholmes/go-sys.git
 
-WORKDIR /app/go-edb-jobs-server
+WORKDIR /app/go-edb-jobs-service
 
 RUN go mod tidy
 
 # build statically so runs without dependencies
-RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-jobs-server
+RUN CGO_ENABLED=1 GOGC=20 GOMAXPROCS=2 GOOS=linux BUILD=production APP_ENV=production go build --tags "fts5" -o edb-jobs-service
 
 # move app into smaller alpine image
 FROM debian:trixie-slim AS release-stage
@@ -42,13 +42,13 @@ WORKDIR /app
 # https://stackoverflow.com/questions/52969195/docker-container-running-golang-http-client-getting-error-certificate-signed-by
 COPY --from=build-stage /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
-COPY --from=build-stage /app/go-edb-jobs-server/edb-jobs-server edb-jobs-server
+COPY --from=build-stage /app/go-edb-jobs-service/edb-jobs-service edb-jobs-service
 
 # aux files needed by app
-COPY --from=build-stage /app/go-edb-jobs-server/config.yaml ./config.yaml
-COPY --from=build-stage /app/go-edb-jobs-server/scripts/ ./scripts/
+COPY --from=build-stage /app/go-edb-jobs-service/config.yaml ./config.yaml
+COPY --from=build-stage /app/go-edb-jobs-service/scripts/ ./scripts/
 # COPY --from=build-stage /app/consts.env consts.env
-COPY --from=build-stage /app/go-edb-jobs-server/version.json version.json
+COPY --from=build-stage /app/go-edb-jobs-service/version.json version.json
 
 # install python
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -74,4 +74,4 @@ RUN ln -s /usr/bin/python3 /usr/bin/python
 
 # ENV BUILD=production
 # ENV APP_ENV=production
-CMD ["./edb-jobs-server"]
+CMD ["./edb-jobs-service"]

@@ -64,9 +64,10 @@ RUN ln -s /usr/bin/python3 /usr/bin/python
 # RUN ln -s /usr/bin/pip3 /usr/bin/pip
 
 # Create virtual env for test script
-RUN python -m venv /opt/virtualenvs/test
-RUN /opt/virtualenvs/test/bin/pip install --no-cache-dir -r ./scripts/jobs/test/requirements.txt
-
+ENV VIRTUAL_ENV=/opt/virtualenvs/app
+RUN python -m venv ${VIRTUAL_ENV}
+RUN ${VIRTUAL_ENV}/bin/pip install --no-cache-dir -r ./scripts/jobs/requirements.txt
+ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
  
 
 # ENV BUILD=production

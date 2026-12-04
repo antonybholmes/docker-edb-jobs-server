@@ -1,6 +1,6 @@
 services:
-  edb-jobs-server:
-    container_name: edb-jobs-server
+  edb-jobs-service:
+    container_name: edb-jobs-service
     profiles:
       - prod
       - dev
@@ -10,14 +10,14 @@ services:
         - BUILD_PROCS=${BUILD_PROCS:-2}
       ssh:
         - default
-      dockerfile: edb-jobs-server/Dockerfile
+      dockerfile: edb-jobs-service/Dockerfile
     environment:
       - APP_ENV=production
     env_file:
       - ./.env
     volumes:
       # override config and mount virtualenv
-      - ./edb-jobs-server-config.yaml:/app/config.yaml:ro
+      - ./edb-jobs-service-config.yaml:/app/config.yaml:ro
       #- ./data/virtualenv:/app/virtualenv
       - ./data/tmp:/app/data/tmp
       - ./data/logs:/app/logs
